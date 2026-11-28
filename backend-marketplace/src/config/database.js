@@ -1,8 +1,7 @@
 const { Sequelize } = require('sequelize');
 require('dotenv').config({ path: process.env.ENV_FILE || '.env' });
 
-// En Render, DATABASE_URL debe contener MYSQL_PUBLIC_URL de Railway.
-// Para desarrollo local también se admiten las variables DB_* individuales.
+// Admite la URL pública de MySQL o las variables DB_* (TiDB, Railway o MySQL local).
 const url = process.env.DATABASE_URL || process.env.MYSQL_PUBLIC_URL;
 let config;
 if (url) {

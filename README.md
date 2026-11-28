@@ -32,9 +32,9 @@ Abre `http://localhost:3000`. El usuario ADMIN local se creó con las credencial
 
 ## Variables para despliegue
 
-El backend puede desplegarse en Render con `backend-marketplace/Dockerfile`. Su contenedor ejecuta la migración antes de iniciar. Configura:
+El backend puede desplegarse en Render con `backend-marketplace/Dockerfile`. Su contenedor ejecuta la migración y carga de los cinco productos antes de iniciar. Configura:
 
-- `DATABASE_URL`: URL MySQL de la base alojada. Para TiDB Cloud Starter, usa la cadena de conexión de la instancia.
+- `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`: conexión MySQL de TiDB Cloud Starter. También se admite `DATABASE_URL` como alternativa.
 - `DB_SSL=true`: requerido para TiDB Cloud Starter.
 - `JWT_SECRET`: cadena aleatoria de al menos 32 caracteres.
 - `FRONTEND_URL`: URL exacta de Vercel, por ejemplo `https://proyecto.vercel.app`.
