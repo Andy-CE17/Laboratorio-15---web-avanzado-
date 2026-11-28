@@ -1,6 +1,7 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import Navbar from './Navbar';
+import ProductVisual from './ProductVisual';
 import { ApiResponse, Category, Product } from '@/types/product';
 type Form = { nombre: string; precio: string; descripcion: string; CategoryId: string; ImageUrl: string };
 const empty: Form = { nombre: '', precio: '', descripcion: '', CategoryId: '', ImageUrl: '' };
@@ -53,8 +54,8 @@ export default function AdminPanel() {
     setForm({ nombre: product.nombre, precio: String(product.precio), descripcion: product.descripcion || '', CategoryId: product.CategoryId ? String(product.CategoryId) : '', ImageUrl: product.ImageUrl || '' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  return <><Navbar admin /><main><h1>Administración</h1><p className="muted">Gestiona categorías y productos.</p>{error && <p role="alert" className="error">{error}</p>}{message && <p className="success">{message}</p>}
-    <div className="grid" style={{ gridTemplateColumns: 'minmax(280px,2fr) minmax(220px,1fr)', marginBottom: 24 }}><section className="panel"><h2>{editingId ? 'Editar producto' : 'Nuevo producto'}</h2><form className="form" onSubmit={save}>
+  return <><Navbar admin /><main className="admin-main"><span className="eyebrow">PANEL DE CONTROL</span><h1>Administración</h1><p className="admin-lead">Gestiona el catálogo de NexoTech desde un solo lugar.</p><div className="admin-stats"><div className="admin-stat"><strong>{products.length}</strong><span>Productos activos</span></div><div className="admin-stat"><strong>{categories.length}</strong><span>Categorías</span></div><div className="admin-stat"><strong>01</strong><span>Panel de gestión</span></div></div>{error && <p role="alert" className="feedback error">{error}</p>}{message && <p className="feedback success">{message}</p>}
+    <div className="admin-grid"><section className="panel"><h2>{editingId ? 'Editar producto' : 'Nuevo producto'}</h2><form className="form" onSubmit={save}>
       <label>Nombre<input required maxLength={100} value={form.nombre} onChange={e => setForm({ ...form, nombre: e.target.value })} /></label>
       <label>Precio<input required min="0" step="0.01" type="number" value={form.precio} onChange={e => setForm({ ...form, precio: e.target.value })} /></label>
       <label>Descripción<textarea value={form.descripcion} onChange={e => setForm({ ...form, descripcion: e.target.value })} /></label>
@@ -62,6 +63,6 @@ export default function AdminPanel() {
       <label>URL de imagen<input type="url" value={form.ImageUrl} onChange={e => setForm({ ...form, ImageUrl: e.target.value })} /></label>
       <div className="actions"><button className="button">{editingId ? 'Actualizar' : 'Crear'}</button>{editingId && <button className="button secondary" type="button" onClick={() => { setEditingId(null); setForm(empty); }}>Cancelar</button>}</div>
     </form></section><section className="panel"><h2>Nueva categoría</h2><form className="form" onSubmit={addCategory}><label>Nombre<input required maxLength={100} value={newCategory} onChange={e => setNewCategory(e.target.value)} /></label><button className="button">Agregar</button></form></section></div>
-    <section className="panel"><h2>Productos</h2><div className="table-wrap"><table><thead><tr><th>Nombre</th><th>Precio</th><th>Categoría</th><th>Acciones</th></tr></thead><tbody>{products.map(p => <tr key={p.id}><td>{p.nombre}</td><td>S/ {Number(p.precio).toFixed(2)}</td><td>{p.Category?.nombre || '—'}</td><td><div className="actions"><button className="button secondary" onClick={() => edit(p)}>Editar</button><button className="button danger" onClick={() => remove(p.id)}>Eliminar</button></div></td></tr>)}</tbody></table></div>{products.length === 0 && <p>No hay productos.</p>}</section>
+    <section className="panel"><h2>Productos del catálogo</h2><div className="table-wrap"><table><thead><tr><th>Producto</th><th>Precio</th><th>Categoría</th><th>Acciones</th></tr></thead><tbody>{products.map(p => <tr key={p.id}><td><div className="table-product"><ProductVisual product={p} />{p.nombre}</div></td><td>S/ {Number(p.precio).toFixed(2)}</td><td>{p.Category?.nombre || '—'}</td><td><div className="actions"><button className="table-action" onClick={() => edit(p)}>Editar</button><button className="table-action danger" onClick={() => remove(p.id)}>Eliminar</button></div></td></tr>)}</tbody></table></div>{products.length === 0 && <p>No hay productos.</p>}</section>
   </main></>;
 }

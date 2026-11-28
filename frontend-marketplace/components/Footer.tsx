@@ -1,1 +1,2 @@
-export default function Footer() { return <footer className="footer">Laboratorio 15 · Desarrollo de Aplicaciones Web Avanzado</footer>; }
+import Link from 'next/link';
+export default function Footer() { return <footer className="site-footer"><div className="footer-inner"><div><div className="footer-brand">NEXO<span>TECH</span></div><p>Tecnología para tus proyectos y tu día a día.</p></div><div className="footer-links"><Link href="/">Catálogo</Link><a href="https://github.com/Andy-CE17/Laboratorio-15---web-avanzado-" target="_blank" rel="noreferrer">Código fuente ↗</a></div></div><div className="footer-bottom">Laboratorio 15 · Desarrollo de Aplicaciones Web Avanzado <span>Imágenes referenciales de producto</span></div></footer>; }
